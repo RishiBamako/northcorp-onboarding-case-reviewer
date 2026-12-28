@@ -502,26 +502,40 @@ coroutines (`StandardTestDispatcher`) and MockWebServer. No network access is re
 
 ## 14. AI tool usage disclosure
 
-Per the exercise instructions: this implementation was built in an AI-assisted engineering
-session using **opencode (AI coding agent)**. The AI assistant generated the majority of the
-code and documentation under the candidate's direction.
+This implementation was produced in an AI-assisted engineering session using **opencode
+(AI coding agent, model `deepseek-v4.1-flash`)** under the candidate's direction. The AI
+assistant generated the implementation, tests and documentation from the candidate's
+requirements and constraints.
 
-**Candidate-directed / personally owned decisions** (to be confirmed/expanded by the
-candidate before submission): agreeing with HR on the Android substitution; choosing
-Kotlin + Jetpack Compose + Hilt + Retrofit + Room + MVVM/Clean Architecture; requiring the
-supervisor state machine, typed agent contracts, policy guard, ActionGateway separation,
-idempotent commit, two autonomy modes, fault injection and the 40-test suite; reviewing
-and verifying the build, app behaviour and test results. The candidate remains responsible
-for understanding and defending every architectural decision in the review.
+**Decisions directed and owned by the candidate:**
 
-**AI coding tool used**: opencode (AI coding agent) in a monitored session; no live LLM
-provider key was used for the bundled deterministic mock or the tests.
+- Agreed with HR to deliver the assignment as an Android application instead of the
+  original React + Node.js + TypeScript stack.
+- Selected the technology stack: Kotlin, Jetpack Compose, Hilt (Dagger), Retrofit + OkHttp
+  interceptors, Room (SQLite), DataStore, MVVM and Clean Architecture.
+- Specified the product requirements: synthetic-only cases, four specialised agents,
+  typed contracts, supervisor orchestration, two autonomy modes, failure/retry handling,
+  auditability, policy guard, ActionGateway separation, fault injection, automated tests
+  and a milestone commit history.
+- Directed the end-to-end delivery, ran/checked the app on an emulator, and owns final
+  review and defence of the submission.
+
+**AI-assisted implementation decisions:** module boundaries, the orchestrator state
+machine's detailed mechanics (retry/timeout/step-budget implementation), Room schema and
+mappers, Compose screen composition, illustrative policy weights/thresholds, test-suite
+design and documentation drafting. These are AI-proposed, candidate-approved decisions;
+the candidate remains responsible for reviewing and defending them in the interview.
+
+**AI tool used:** opencode CLI AI coding agent (`deepseek-v4.1-flash`). No live LLM
+provider key is required for the bundled deterministic mock or the automated tests; the
+optional remote provider is configured through git-ignored `.env` / `local.properties`.
 
 ---
 
 ## 15. Commit history
 
-The repository history is built in milestones: scaffold/tooling, core typed model, domain
-agents + policy, orchestrator + gateway + use cases, Room/DataStore/network adapters,
-Compose UI (cases/review/history/settings), app wiring, automated tests, and README/sample
-data. Run `git log --oneline` to inspect.
+The repository history is Android-only: the earlier web prototype was dropped from
+history before submission. Milestones: scaffold/tooling → core typed model → agents +
+policy → orchestrator + gateway + use cases → Room/DataStore → network adapter → design
+system → feature screens → app wiring → domain tests → network tests → documentation →
+build configuration. Run `git log --oneline` to inspect.
