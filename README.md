@@ -15,6 +15,9 @@ onboarding case and produce an explainable **Approve / Reject / Refer** recommen
 > cases are rejected unless `isSynthetic` is explicitly `true`. Never enter real customer or
 > banking information.
 
+**New here?** Follow the simple step-by-step guide in [USAGE.md](USAGE.md) to install the
+APK on a phone and test every feature.
+
 ---
 
 ## 1. Tech stack
