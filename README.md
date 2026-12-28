@@ -15,61 +15,66 @@ onboarding case and produce an explainable **Approve / Reject / Refer** recommen
 > cases are rejected unless `isSynthetic` is explicitly `true`. Never enter real customer or
 > banking information.
 
-**New here?** Follow the simple step-by-step guide in [USAGE.md](USAGE.md) to install the
-APK on a phone and test every feature.
+**Quick links:** [Usage guide](USAGE.md) · [Download demo APK](https://github.com/RishiBamako/northcorp-onboarding-case-reviewer/releases/latest) · [Architecture](#2-architecture) · [Agent responsibilities](#3-agent-responsibilities) · [Setup](#5-setup-instructions) · [Tests](#7-automated-tests) · [AI disclosure](#14-ai-tool-usage-disclosure)
 
 ---
 
 ## 1. Tech stack
 
-- **Kotlin 2.4.21**, **Jetpack Compose** (Material 3, Navigation Compose with type-safe routes)
-- **MVVM + Clean Architecture** across 11 Gradle modules
-- **Hilt (Dagger)** DI with KSP, qualifiers (`@ApplicationScope`, `@RemoteLlmConfigured`),
-  `@HiltViewModel`
-- **Coroutines + Flow + StateFlow** for workflow state, live UI updates and structured
-  concurrency
-- **Room 2.8 (SQLite)** with exported schema, DAOs, transactional/idempotent action commit
-- **DataStore (Preferences)** for reviewer/provider/fault-injection settings
-- **Retrofit + OkHttp + kotlinx.serialization** for the optional OpenAI-compatible LLM
-  provider, with auth + correlation-id interceptors and basic-only logging
-- **Kotlinx Serialization** typed contracts shared between agents, Room JSON columns and
-  audit export
-- **JUnit4 + kotlinx-coroutines-test + MockWebServer** automated tests
-- Android SDK: `compileSdk 37`, `targetSdk 37`, `minSdk 26`; JDK 17; AGP 9.5.1, Gradle 9.6.0
+| Layer | Technology | Version / notes |
+| --- | --- | --- |
+| **Language** | Kotlin | 2.4.21 |
+| **UI** | Jetpack Compose + Material 3 + Navigation Compose | Compose BOM 2026.02.01, Navigation 2.9.6 with type-safe `@Serializable` routes |
+| **Architecture** | MVVM + Clean Architecture (feature / domain / data separation) | 11 Gradle modules |
+| **Dependency Injection** | Hilt (Dagger) with KSP | Hilt 2.59.2, KSP 2.3.14; qualifiers `@ApplicationScope`, `@RemoteLlmConfigured`, `@HiltViewModel` |
+| **Async / State** | Coroutines, Flow, StateFlow, structured concurrency | kotlinx-coroutines 1.10.2 |
+| **Database** | Room (SQLite) | Room 2.8.5; exported schema, DAOs, idempotent action commit |
+| **Preferences** | DataStore (Preferences) | 1.2.1 — reviewer/provider/fault-injection settings |
+| **Networking** | Retrofit + OkHttp + interceptors | Retrofit 2.11.0, OkHttp 4.12.0; auth + `X-Request-Id` interceptors, BASIC-only logging |
+| **Serialization** | kotlinx.serialization | 1.9.0 — typed agent contracts, Room JSON columns, audit export |
+| **AI / Agents** | Custom supervisor/orchestrator in Kotlin | 4 specialist agents, deterministic `MockLlmClient` (default) + optional OpenAI-compatible `RemoteLlmClient` |
+| **Testing** | JUnit4, kotlinx-coroutines-test, OkHttp MockWebServer | 40 automated tests |
+| **Build** | Gradle wrapper, AGP, JDK | Gradle 9.6.0, AGP 9.5.1, JDK 17, version catalog |
+| **Android SDK** | minSdk 26, targetSdk 37, compileSdk 37 | Android 8.0+ |
+
+**Patterns and engineering practices:** clean module boundaries, typed data contracts,
+repository + use-case layering, supervisor state machine, dependency injection, policy
+guard, idempotent action gateway, append-only audit trail, retry/timeout/fallback handling,
+fault injection for demos, deterministic offline AI with a swappable remote provider.
 
 ---
 
 ## 2. Architecture
 
 ```
-┌────────────────────────────── :app ──────────────────────────────┐
-│ MainActivity · AppNavHost (type-safe routes) · DI modules          │
-│ CaseReviewerApplication (seeds sample-data into Room on launch)    │
-└───────┬───────────────────────┬──────────────────────┬────────────┘
-        │                       │                      │
-┌───────▼───────┐    ┌──────────▼─────────┐   ┌────────▼─────────┐
-│ :feature:cases│    │  :feature:review   │   │ :feature:history │
-│ list/import/  │    │ run controls, live │   │ run history      │
-│ create case   │    │ trace, recommendation,│              │
-└───────┬───────┘    │ action gate, audit │   └────────┬─────────┘
-        │            └──────────┬─────────┘            │
-        │                       │                      │
-┌───────▼───────────────────────▼──────────────────────▼─────────┐
-│                 :core:domain (pure Kotlin/JVM)                  │
-│  Agents (4) · ReviewOrchestrator · ActionGateway · Policy       │
-│  Use cases · Repository interfaces · MockLlmClient              │
-└───────▲───────────────▲──────────────────────▲─────────────────┘
-        │               │                      │
-┌───────┴──────┐ ┌──────┴──────┐        ┌──────┴────────┐
-│:core:database│ │:core:network│        │:core:datastore│
-│ Room (SQLite)│ │Retrofit/OkHttp│      │  DataStore    │
-│ repositories │ │ RemoteLlmClient│      │  settings     │
-│ + seeder     │ │ + interceptors │     └───────────────┘
-└──────────────┘ └──────────────┘
-┌───────────────────────────┐  ┌───────────────────────────┐
-│ :core:designsystem        │  │ :core:model               │
-│ Theme + shared components │  │ Typed contracts + JSON    │
-└───────────────────────────┘  └───────────────────────────┘
+┌────────────────────────────────── :app ───────────────────────────────────┐
+│ MainActivity · AppNavHost (type-safe routes) · Hilt DI · BuildConfig      │
+│ CaseReviewerApplication (seeds sample-data into Room on launch)           │
+└───────┬──────────────────┬──────────────────┬──────────────────┬─────────┘
+        │                  │                  │                  │
+┌───────▼───────┐  ┌───────▼────────┐  ┌──────▼─────────┐  ┌─────▼──────────┐
+│:feature:cases │  │:feature:review │  │:feature:history│  │:feature:settings│
+│list/import/   │  │run controls,   │  │all runs history│  │defaults, provider│
+│create case    │  │trace, gate,    │  │                │  │fault injection  │
+│               │  │audit export    │  │                │  │                 │
+└───────┬───────┘  └───────┬────────┘  └──────┬─────────┘  └─────┬──────────┘
+        └──────────────────┴──────────────────┴──────────────────┘
+                                   │
+┌──────────────────────────────────▼────────────────────────────────────────┐
+│                      :core:domain (pure Kotlin/JVM)                       │
+│ 4 agents · ReviewOrchestrator · ActionGateway · Policy · Use cases        │
+│ Repository interfaces · MockLlmClient · OrchestratorConfig                │
+└───────▲──────────────────────────▲──────────────────────────▲────────────┘
+        │                          │                          │
+┌───────┴────────┐        ┌────────┴────────┐        ┌────────┴─────────┐
+│:core:database  │        │:core:network    │        │:core:datastore   │
+│Room (SQLite)   │        │Retrofit/OkHttp  │        │DataStore prefs   │
+│repos + seeder  │        │RemoteLlmClient  │        │                  │
+└────────────────┘        └─────────────────┘        └──────────────────┘
+┌──────────────────────────────┐  ┌──────────────────────────────┐
+│:core:designsystem            │  │:core:model                   │
+│Material3 theme + components  │  │Typed contracts + serialization│
+└──────────────────────────────┘  └──────────────────────────────┘
 ```
 
 **Separation of concerns**
