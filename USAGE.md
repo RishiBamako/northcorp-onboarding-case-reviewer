@@ -4,6 +4,23 @@ This app reviews fake ("synthetic") bank onboarding cases with four AI agents an
 suggests **Approve**, **Reject** or **Refer to a human**. All data is fictional — never
 enter real customer details.
 
+## Tech stack at a glance
+
+- **Language / platform:** Kotlin 2.4.21, Android (minSdk 26, compile/targetSdk 37)
+- **UI:** Jetpack Compose, Material 3, Navigation Compose (type-safe routes)
+- **Architecture:** MVVM + Clean Architecture, 11 Gradle modules
+- **DI:** Hilt (Dagger) with KSP
+- **Async / state:** Coroutines, Flow, StateFlow
+- **Database:** Room 2.8 (SQLite) with exported schema
+- **Settings:** DataStore (Preferences)
+- **Networking:** Retrofit 2.11 + OkHttp 4.12 + interceptors
+- **Serialization:** Kotlinx Serialization
+- **AI:** deterministic Mock LLM provider (default) + optional OpenAI-compatible remote provider
+- **Testing:** JUnit4, kotlinx-coroutines-test, OkHttp MockWebServer (40 tests)
+- **Build:** Gradle 9.6.0, Android Gradle Plugin 9.5.1, JDK 17
+
+Full details are in [README.md](README.md#1-tech-stack).
+
 ---
 
 ## 1. Install it on your phone
