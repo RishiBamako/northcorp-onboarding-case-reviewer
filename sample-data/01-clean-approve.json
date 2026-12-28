@@ -1,0 +1,70 @@
+{
+  "id": "sample-clean-approve",
+  "isSynthetic": true,
+  "createdAt": "2026-12-01T09:00:00.000Z",
+  "customer": {
+    "fullName": "Avery Sample",
+    "dob": "1990-04-12",
+    "nationality": "British",
+    "email": "avery.sample@example.test",
+    "phone": "+44 7700 900101"
+  },
+  "identity": {
+    "documentType": "PASSPORT",
+    "documentNumber": "SYN-P-0001001",
+    "nameOnDocument": "Avery Sample",
+    "dobOnDocument": "1990-04-12",
+    "expiryDate": "2031-05-20",
+    "selfieProvided": true
+  },
+  "address": {
+    "line1": "1 Example Street",
+    "city": "London",
+    "postcode": "EX1 1AA",
+    "country": "United Kingdom",
+    "proofType": "UTILITY_BILL",
+    "proofDate": "2026-11-10",
+    "matchesIdentityAddress": true
+  },
+  "employment": {
+    "status": "EMPLOYED",
+    "employerName": "Example Analytics Ltd",
+    "companyNumber": "00000001",
+    "annualIncome": 65000,
+    "tenureMonths": 36
+  },
+  "documents": [
+    {
+      "id": "doc-id-001",
+      "kind": "IDENTITY_DOCUMENT",
+      "provided": true,
+      "readable": true,
+      "expiresAt": "2031-05-20"
+    },
+    {
+      "id": "doc-address-001",
+      "kind": "PROOF_OF_ADDRESS",
+      "provided": true,
+      "readable": true
+    },
+    {
+      "id": "doc-selfie-001",
+      "kind": "SELFIE",
+      "provided": true,
+      "readable": true
+    },
+    {
+      "id": "doc-bank-001",
+      "kind": "BANK_STATEMENT",
+      "provided": true,
+      "readable": true
+    }
+  ],
+  "riskIndicators": {
+    "pep": false,
+    "sanctionsHit": false,
+    "highRiskCountry": false,
+    "adverseMedia": false,
+    "priorRejections": 0
+  }
+}

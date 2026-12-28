@@ -1,0 +1,64 @@
+{
+  "id": "sample-sanctions-hard-stop",
+  "isSynthetic": true,
+  "createdAt": "2026-12-04T09:00:00.000Z",
+  "customer": {
+    "fullName": "Devon Synthetic",
+    "dob": "1979-01-30",
+    "nationality": "British",
+    "email": "devon.synthetic@example.test",
+    "phone": "+44 7700 900104"
+  },
+  "identity": {
+    "documentType": "PASSPORT",
+    "documentNumber": "SYN-P-0004004",
+    "nameOnDocument": "Devon Synthetic",
+    "dobOnDocument": "1979-01-30",
+    "expiryDate": "2030-08-08",
+    "selfieProvided": true
+  },
+  "address": {
+    "line1": "4 Synthetic Square",
+    "city": "Leeds",
+    "postcode": "EX4 4DD",
+    "country": "United Kingdom",
+    "proofType": "UTILITY_BILL",
+    "proofDate": "2026-11-01",
+    "matchesIdentityAddress": true
+  },
+  "employment": {
+    "status": "EMPLOYED",
+    "employerName": "Synthetic Holdings Ltd",
+    "companyNumber": "00000004",
+    "annualIncome": 120000,
+    "tenureMonths": 60
+  },
+  "documents": [
+    {
+      "id": "doc-id-004",
+      "kind": "IDENTITY_DOCUMENT",
+      "provided": true,
+      "readable": true,
+      "expiresAt": "2030-08-08"
+    },
+    {
+      "id": "doc-address-004",
+      "kind": "PROOF_OF_ADDRESS",
+      "provided": true,
+      "readable": true
+    },
+    {
+      "id": "doc-selfie-004",
+      "kind": "SELFIE",
+      "provided": true,
+      "readable": true
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsHit": true,
+    "pep": true,
+    "highRiskCountry": true,
+    "adverseMedia": false,
+    "priorRejections": 0
+  }
+}

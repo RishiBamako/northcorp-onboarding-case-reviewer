@@ -1,0 +1,64 @@
+{
+  "id": "sample-missing-documents",
+  "isSynthetic": true,
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "customer": {
+    "fullName": "Blake Example",
+    "dob": "1984-07-22",
+    "nationality": "British",
+    "email": "blake.example@example.test",
+    "phone": "+44 7700 900102"
+  },
+  "identity": {
+    "documentType": "DRIVER_LICENCE",
+    "documentNumber": "SYN-D-0002002",
+    "nameOnDocument": "Blake Example",
+    "dobOnDocument": "1984-07-22",
+    "expiryDate": "2029-01-15",
+    "selfieProvided": false
+  },
+  "address": {
+    "line1": "2 Specimen Road",
+    "city": "Manchester",
+    "postcode": "EX2 2BB",
+    "country": "United Kingdom",
+    "proofType": "BANK_STATEMENT",
+    "proofDate": "2026-11-20",
+    "matchesIdentityAddress": true
+  },
+  "employment": {
+    "status": "EMPLOYED",
+    "employerName": "Specimen Logistics Ltd",
+    "companyNumber": "00000002",
+    "annualIncome": 41000,
+    "tenureMonths": 14
+  },
+  "documents": [
+    {
+      "id": "doc-id-002",
+      "kind": "IDENTITY_DOCUMENT",
+      "provided": true,
+      "readable": true,
+      "expiresAt": "2029-01-15"
+    },
+    {
+      "id": "doc-address-002",
+      "kind": "PROOF_OF_ADDRESS",
+      "provided": true,
+      "readable": false
+    },
+    {
+      "id": "doc-selfie-002",
+      "kind": "SELFIE",
+      "provided": false,
+      "readable": false
+    }
+  ],
+  "riskIndicators": {
+    "pep": false,
+    "sanctionsHit": false,
+    "highRiskCountry": false,
+    "adverseMedia": false,
+    "priorRejections": 0
+  }
+}

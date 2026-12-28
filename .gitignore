@@ -1,0 +1,21 @@
+# Gradle / Android Studio
+.gradle/
+build/
+**/build/
+.kotlin/
+local.properties
+captures/
+.cxx/
+*.iml
+.idea/
+*.apk
+*.aab
+*.hprof
+
+# Environment / secrets
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+*.swp

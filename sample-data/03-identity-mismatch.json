@@ -1,0 +1,63 @@
+{
+  "id": "sample-identity-mismatch",
+  "isSynthetic": true,
+  "createdAt": "2026-12-03T09:00:00.000Z",
+  "customer": {
+    "fullName": "Casey Placeholder",
+    "dob": "1988-09-03",
+    "nationality": "Irish",
+    "email": "casey.placeholder@example.test",
+    "phone": "+44 7700 900103"
+  },
+  "identity": {
+    "documentType": "NATIONAL_ID",
+    "documentNumber": "SYN-N-0003003",
+    "nameOnDocument": "Cassie Placeholder",
+    "dobOnDocument": "1988-09-13",
+    "expiryDate": "2025-12-31",
+    "selfieProvided": false
+  },
+  "address": {
+    "line1": "3 Fictional Avenue",
+    "city": "Bristol",
+    "postcode": "EX3 3CC",
+    "country": "United Kingdom",
+    "proofType": "UTILITY_BILL",
+    "proofDate": "2026-10-05",
+    "matchesIdentityAddress": false
+  },
+  "employment": {
+    "status": "SELF_EMPLOYED",
+    "employerName": "Placeholder Studio",
+    "annualIncome": 42000,
+    "tenureMonths": 18
+  },
+  "documents": [
+    {
+      "id": "doc-id-003",
+      "kind": "IDENTITY_DOCUMENT",
+      "provided": true,
+      "readable": true,
+      "expiresAt": "2025-12-31"
+    },
+    {
+      "id": "doc-address-003",
+      "kind": "PROOF_OF_ADDRESS",
+      "provided": true,
+      "readable": true
+    },
+    {
+      "id": "doc-selfie-003",
+      "kind": "SELFIE",
+      "provided": false,
+      "readable": false
+    }
+  ],
+  "riskIndicators": {
+    "pep": false,
+    "sanctionsHit": false,
+    "highRiskCountry": false,
+    "adverseMedia": false,
+    "priorRejections": 0
+  }
+}

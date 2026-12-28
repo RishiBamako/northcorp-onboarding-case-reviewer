@@ -1,0 +1,64 @@
+{
+  "id": "sample-medium-risk-refer",
+  "isSynthetic": true,
+  "createdAt": "2026-12-05T09:00:00.000Z",
+  "customer": {
+    "fullName": "Ellis Mockton",
+    "dob": "1994-06-18",
+    "nationality": "British",
+    "email": "ellis.mockton@example.test",
+    "phone": "+44 7700 900105"
+  },
+  "identity": {
+    "documentType": "PASSPORT",
+    "documentNumber": "SYN-P-0005005",
+    "nameOnDocument": "Ellis Mockton",
+    "dobOnDocument": "1994-06-18",
+    "expiryDate": "2032-03-11",
+    "selfieProvided": true
+  },
+  "address": {
+    "line1": "5 Test Lane",
+    "city": "Glasgow",
+    "postcode": "EX5 5EE",
+    "country": "United Kingdom",
+    "proofType": "BANK_STATEMENT",
+    "proofDate": "2026-11-15",
+    "matchesIdentityAddress": true
+  },
+  "employment": {
+    "status": "EMPLOYED",
+    "employerName": "Mockton Consulting Ltd",
+    "companyNumber": "00000005",
+    "annualIncome": 38000,
+    "tenureMonths": 9
+  },
+  "documents": [
+    {
+      "id": "doc-id-005",
+      "kind": "IDENTITY_DOCUMENT",
+      "provided": true,
+      "readable": true,
+      "expiresAt": "2032-03-11"
+    },
+    {
+      "id": "doc-address-005",
+      "kind": "PROOF_OF_ADDRESS",
+      "provided": true,
+      "readable": true
+    },
+    {
+      "id": "doc-selfie-005",
+      "kind": "SELFIE",
+      "provided": true,
+      "readable": true
+    }
+  ],
+  "riskIndicators": {
+    "pep": false,
+    "sanctionsHit": false,
+    "highRiskCountry": false,
+    "adverseMedia": true,
+    "priorRejections": 1
+  }
+}
