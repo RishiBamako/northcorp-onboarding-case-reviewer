@@ -15,8 +15,16 @@ val localProps = Properties().apply {
     }
 }
 
+val dotEnv = Properties().apply {
+    val file = rootProject.file(".env")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
 fun configValue(key: String, default: String): String =
     System.getenv(key)?.takeIf { it.isNotBlank() }
+        ?: dotEnv.getProperty(key)?.takeIf { it.isNotBlank() }
         ?: localProps.getProperty(key)?.takeIf { it.isNotBlank() }
         ?: default
 

@@ -250,8 +250,8 @@ The app runs out of the box with **no API key** (`MockLlmClient`, fully offline)
 To enable the optional remote OpenAI-compatible provider:
 
 ```bash
-cp .env.example .env           # reference only
-# Either export the variables or copy them into the git-ignored local.properties:
+cp .env.example .env           # .env is git-ignored and read by the Gradle build
+# Fill in .env (or export the variables, or use local.properties):
 #   LLM_BASE_URL=https://api.openai.com/v1
 #   LLM_API_KEY=sk-...
 #   LLM_MODEL=gpt-4o-mini
@@ -261,10 +261,12 @@ cp .env.example .env           # reference only
 #   AGENT_MAX_STEPS=30
 ```
 
-Gradle reads environment variables first, then `local.properties`, and bakes values into
-`BuildConfig` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `AGENT_*`). Android has no
-`.env` runtime; `.env.example` documents the supported keys. Never commit
-`local.properties` or real keys.
+Gradle reads process environment variables first, then `.env` in the project root, then
+`local.properties` (which is also used for `sdk.dir`), and bakes the values into
+`BuildConfig` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `AGENT_*`). `.env.example` is
+the template for `.env`; Android itself has no runtime `.env` loader. Rebuild after
+editing config (`./gradlew :app:assembleDebug`). Never commit `.env`, `local.properties`
+or real keys.
 
 ### Build, install, test
 
